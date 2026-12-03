@@ -1,0 +1,24 @@
+# --- executor managed --------------------------------------------------------
+.executor/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+node_modules/
+
+# --- upstream ----------------------------------------------------------------
+.env
+.eggs/
+dist/
+build/
+*.egg-info/
+*.egg
+
+# --- model weights (local) ---------------------------------------------------
+# .executor/ models/ are git-ignored so large files don't bloat the repo:
+# .executor/models/
+
+# --- CI / tools --------------------------------------------------------------
+.pytest_cache/
+.coverage
+htmlcov/

@@ -1,0 +1,19 @@
+[project]
+name = "executor"
+version = "0.1.0"
+description = "Repo-local runner for fused audio, image, and video models"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+executor = "executor:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

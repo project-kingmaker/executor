@@ -115,19 +115,25 @@ If `--out` is omitted, the executor chooses
 
 | Canonical id | Kind | Runtime | Defaults |
 |---|---|---|---|
-| `lofi-jazz-fused` | audio | vendored `stable-audio-3` + `sa3_fused.py` wrapper | `--seconds 45 --steps 16 --cfg 3.0 --dit fused --decoder same-s` |
+| `stable-audio-3-small-music-lofi-jazz-fused` | audio | vendored `stable-audio-3` + `sa3_fused.py` wrapper | `--seconds 45 --steps 16 --cfg 3.0 --dit fused --decoder same-s` |
 | `flux2-klein-4b-comic-fused-2x` | image | repo-local `mflux 0.24.0` venv | `--steps 30 --guidance 1.0 --width 1024 --height 1024 --low-ram` |
-| `ltx-2.3-comic-fused-1.5x` | video | vendored `ltx-2-mlx` venv | `--distilled -H 480 -W 704 -f 25 --frame-rate 25 --low-ram` |
+| `ltx-2.3-mlx-q4-comic-lora-fused-1.5x` | video | vendored `ltx-2-mlx` venv | `--distilled -H 480 -W 704 -f 25 --frame-rate 25 --low-ram` |
 
 Aliases:
 
 | Canonical id | Aliases |
 |---|---|
-| `lofi-jazz-fused` | `stable-audio-3-small-music-lofi-jazz-fused`, `itslenoid/stable-audio-3-small-music-lofi-jazz-fused`, `audio` |
-| `flux2-klein-4b-comic-fused-2x` | `itslenoid/flux2-klein-4b-comic-fused-2x`, `image` |
-| `ltx-2.3-comic-fused-1.5x` | `ltx-2.3-mlx-q4-comic-lora-fused-1.5x`, `comic-fused-1.5x`, `itslenoid/ltx-2.3-mlx-q4-comic-lora-fused-1.5x`, `video` |
+| `stable-audio-3-small-music-lofi-jazz-fused` | `lofi-jazz-fused`, `audio` |
+| `flux2-klein-4b-comic-fused-2x` | `comic-fused-2x`, `image` |
+| `ltx-2.3-mlx-q4-comic-lora-fused-1.5x` | `ltx-2.3-comic-fused-1.5x`, `comic-fused-1.5x`, `video` |
 
-Kind shortcuts resolve only when exactly one model of that kind exists.
+Canonical ids are the Hugging Face repo basenames. Resolution tries an exact
+id, then an alias, then a kind shortcut; if the name still has an `owner/`
+prefix, the prefix is stripped and the basename is retried. So
+`itslenoid/flux2-klein-4b-comic-fused-2x` resolves without per-owner aliases,
+and because the canonical id is the basename, `--model <id>` and the model's
+repo name are interchangeable for the canonical form. Kind shortcuts resolve
+only when exactly one model of that kind exists.
 
 ### Pinned sources
 
@@ -218,9 +224,9 @@ Runtime data:
     mflux/
     ltx/
   models/
-    lofi-jazz-fused/
+    stable-audio-3-small-music-lofi-jazz-fused/
     flux2-klein-4b-comic-fused-2x/
-    ltx-2.3-comic-fused-1.5x/
+    ltx-2.3-mlx-q4-comic-lora-fused-1.5x/
     gemma-3-4b-it-4bit/
 ```
 
@@ -232,11 +238,11 @@ Runtime data:
 {
   "schema": 1,
   "models": {
-    "ltx-2.3-comic-fused-1.5x": {
+    "ltx-2.3-mlx-q4-comic-lora-fused-1.5x": {
       "installed": true,
       "revision": "ce936755d565a65df7dd33b7ddadf9fabee0a11a",
       "paths": {
-        "pack": "/abs/.executor/models/ltx-2.3-comic-fused-1.5x",
+        "model": "/abs/.executor/models/ltx-2.3-mlx-q4-comic-lora-fused-1.5x",
         "gemma": "/abs/.executor/models/gemma-3-4b-it-4bit",
         "venv": "/abs/.executor/venvs/ltx",
         "vendor": "/abs/.executor/vendor/ltx-2-mlx"
@@ -481,7 +487,7 @@ Success:
   "id": "gen_…",
   "command": "generate",
   "kind": "video",
-  "model": "ltx-2.3-comic-fused-1.5x",
+  "model": "ltx-2.3-mlx-q4-comic-lora-fused-1.5x",
   "model_repo": "itslenoid/ltx-2.3-mlx-q4-comic-lora-fused-1.5x",
   "model_revision": "ce936755d565a65df7dd33b7ddadf9fabee0a11a",
   "output": "/abs/detective.mp4",
@@ -511,7 +517,7 @@ Failure:
   "command": "generate",
   "error": {
     "code": "NOT_SET_UP",
-    "message": "model ltx-2.3-comic-fused-1.5x is not installed",
+    "message": "model ltx-2.3-mlx-q4-comic-lora-fused-1.5x is not installed",
     "hint": "run ./executor setup --model video"
   }
 }
