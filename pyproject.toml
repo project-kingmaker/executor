@@ -1,6 +1,6 @@
 [project]
 name = "executor"
-version = "0.1.0"
+version = "1.0.0"
 description = "Repo-local runner for fused audio, image, and video models"
 requires-python = ">=3.11"
 dependencies = []
