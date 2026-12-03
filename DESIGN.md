@@ -146,7 +146,7 @@ only when exactly one model of that kind exists.
 | `dgrauet/ltx-2-mlx` (code) | `fb838fbdde30b8f93b6bdf27099528946181c524` |
 | `dgrauet/ltx-2.3-mlx-q4` (base pack/configs) | `f306259444116d71927188af2fbbf7fdc1a8089a` |
 | video fused checkpoint | `ce936755d565a65df7dd33b7ddadf9fabee0a11a` |
-| `mlx-community/gemma-3-4b-it-4bit` | `93724907d4ed1745d2fe50baadf3b0b01a65abf2` |
+| `mlx-community/gemma-3-12b-it-4bit` | `86cc6a8dedbc456dd0e4af01a9d09f396f77e558` |
 
 ## Repository layout
 
@@ -227,7 +227,7 @@ Runtime data:
     stable-audio-3-small-music-lofi-jazz-fused/
     flux2-klein-4b-comic-fused-2x/
     ltx-2.3-mlx-q4-comic-lora-fused-1.5x/
-    gemma-3-4b-it-4bit/
+    gemma-3-12b-it-4bit/
 ```
 
 ## State
@@ -243,7 +243,7 @@ Runtime data:
       "revision": "ce936755d565a65df7dd33b7ddadf9fabee0a11a",
       "paths": {
         "model": "/abs/.executor/models/ltx-2.3-mlx-q4-comic-lora-fused-1.5x",
-        "gemma": "/abs/.executor/models/gemma-3-4b-it-4bit",
+        "gemma": "/abs/.executor/models/gemma-3-12b-it-4bit",
         "venv": "/abs/.executor/venvs/ltx",
         "vendor": "/abs/.executor/vendor/ltx-2-mlx"
       },
@@ -324,8 +324,8 @@ Steps:
 4. Download only the tiny base configs from `dgrauet/ltx-2.3-mlx-q4`:
    `config.json`, `embedded_config.json`, `quantize_config.json`,
    `split_model.json`, `spatial_upscaler_x2_v1_1_config.json`, `LICENSE`.
-5. Download `mlx-community/gemma-3-4b-it-4bit` (~3.4 GB) to
-   `.executor/models/gemma-3-4b-it-4bit/`.
+5. Download `mlx-community/gemma-3-12b-it-4bit` (~3.4 GB) to
+   `.executor/models/gemma-3-12b-it-4bit/`.
 6. Extract the inference subset from the fused file with a streaming
    safetensors copy (no full-file materialization):
 
@@ -388,7 +388,7 @@ Output: image file, validated with Pillow (dimensions, decodability).
 ```
 caffeinate -i .executor/venvs/ltx/bin/ltx-2-mlx generate \
   --distilled \
-  --gemma <abs>/.executor/models/gemma-3-4b-it-4bit \
+  --gemma <abs>/.executor/models/gemma-3-12b-it-4bit \
   --model <abs>/.executor/models/ltx-2.3-comic-fused-1.5x \
   -H 480 -W 704 -f 25 --frame-rate 25 --low-ram \
   --prompt "…" --seed 42 \
