@@ -1,6 +1,33 @@
 # executor
 
-A repo-local CLI that provisions and runs three Apple Silicon generative models — audio, image, and video — behind a single command surface. All runtime data lives under `.executor/`; there is no global install and no PATH modification.
+**Local audio, image, and video generation on Apple Silicon — behind one command.**
+
+[![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-arm64-black?logo=apple)](https://developer.apple.com/metal/)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![MLX](https://img.shields.io/badge/Powered%20by-MLX-orange)](https://github.com/ml-explore/mlx)
+[![Zero Global Install](https://img.shields.io/badge/Install-Repo--Local-brightgreen)](#notes)
+
+`executor` provisions and runs three curated Apple Silicon generative models — **lofi-jazz audio**, **comic-style images**, and **audio-enabled video** — with zero global installs, no `PATH` changes, and a single unified CLI.
+
+## Why executor?
+
+- **Three modalities, one interface:** Generate `.wav` music, `.png` illustrations, and `.mp4` video clips using the same `./executor generate` command.
+- **100% local on Apple Silicon:** Runs natively on Metal via MLX with automatic `--low-ram` tuning so even 16 GB Macs can render video.
+- **Zero-pollution setup:** Everything — virtual environments, pinned model weights, logs, and locks — lives inside `.executor/`. Delete the folder and it's gone.
+- **Built for both humans and pipelines:** Clean terminal progress by default, or pass `--json` for structured single-object output and deterministic exit codes.
+
+## How it works
+
+```mermaid
+flowchart LR
+    CLI["./executor"] --> Setup["setup\n(provision & verify)"]
+    CLI --> Gen["generate\n(--model audio | image | video)"]
+    Setup --> Store[(".executor/\nvenvs · models · logs")]
+    Gen --> Lock["MLX File Lock\n(.executor/run/mlx.lock)"]
+    Lock --> Audio["Audio\nStable Audio 3"]
+    Lock --> Image["Image\nmflux (Flux2 Klein)"]
+    Lock --> Video["Video\nLTX-2.3 MLX"]
+```
 
 ## Quick start
 
