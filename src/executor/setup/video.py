@@ -19,7 +19,7 @@ from . import venvs
 from . import require_file
 
 LTX_VENDOR = "ltx-2-mlx"
-GEMMA_DIR_NAME = "gemma-3-4b-it-4bit"
+GEMMA_DIR_NAME = "gemma-3-12b-it-4bit"
 
 
 def setup(spec: ModelSpec, force: bool, log: Log) -> Path:
@@ -111,7 +111,7 @@ def _download_gemma(gemma_dir: Path, log: Log) -> None:
     marker = gemma_dir / "config.json"
     if marker.exists() and any(gemma_dir.glob("*.safetensors")):
         return
-    log.info("downloading Gemma 3 4B 4-bit text encoder")
+    log.info("downloading Gemma 3 12B 4-bit text encoder")
     download.download_repo(
         manifests.LTX_GEMMA_REPO,
         manifests.LTX_GEMMA_REVISION,

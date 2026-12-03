@@ -7,6 +7,13 @@ import json
 import sys
 from pathlib import Path
 
+# The helper lives under src/executor/ which lands on sys.path[0] (or later),
+# shadowing stdlib modules (logging, json, etc.) that huggingface_hub and its
+# dependencies import internally.  Remove the script's parent and any relative
+# "." entries so only stdlib + venv site-packages remain.
+_script_parent = str(Path(__file__).resolve().parent)
+sys.path[:] = [p for p in sys.path if p != "" and str(Path(p).resolve()) != _script_parent]
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Pinned Hugging Face downloader")

@@ -17,8 +17,8 @@ LTX_CODE_REPO = "https://github.com/dgrauet/ltx-2-mlx.git"
 LTX_CODE_REVISION = "fb838fbdde30b8f93b6bdf27099528946181c524"
 LTX_BASE_REPO = "dgrauet/ltx-2.3-mlx-q4"
 LTX_BASE_REVISION = "f306259444116d71927188af2fbbf7fdc1a8089a"
-LTX_GEMMA_REPO = "mlx-community/gemma-3-4b-it-4bit"
-LTX_GEMMA_REVISION = "93724907d4ed1745d2fe50baadf3b0b01a65abf2"
+LTX_GEMMA_REPO = "mlx-community/gemma-3-12b-it-4bit"
+LTX_GEMMA_REVISION = "86cc6a8dedbc456dd0e4af01a9d09f396f77e558"
 
 MFLUX_VERSION = "0.24.0"
 

@@ -144,10 +144,11 @@ def build_for_dry_run(
         )
     if spec.kind == "video":
         from .. import paths
+        from ..setup import video as video_setup
         from . import video
 
         model_dir = paths.model_dir(spec.model_dir_name)
-        gemma_dir = paths.model_dir("gemma-3-4b-it-4bit")
+        gemma_dir = paths.model_dir(video_setup.GEMMA_DIR_NAME)
         return RunSpec(
             [
                 str(paths.venv_dir("ltx") / "bin" / "ltx-2-mlx"),
