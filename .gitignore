@@ -22,3 +22,9 @@ build/
 .pytest_cache/
 .coverage
 htmlcov/
+
+
+.DS_Store
+src/.DS_Store
+src/executor/.DS_Store
+tests/.DS_Store
