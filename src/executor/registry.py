@@ -64,11 +64,11 @@ AUDIO = ModelSpec(
 )
 
 IMAGE = ModelSpec(
-    id="flux2-klein-4b-comic-fused-2x",
+    id="flux2-klein-4b-comic-fused-1x",
     kind="image",
-    repo="itslenoid/flux2-klein-4b-comic-fused-2x",
-    revision="892d937e67118659e32e4b861a21047ebf4334eb",
-    aliases=("comic-fused-2x", "image"),
+    repo="itslenoid/flux2-klein-4b-comic-fused-1x",
+    revision="5ecb171e1ce1aade6ae4c5fa4cf47ee2297e9b5d",
+    aliases=("comic-fused-1x", "image"),
     defaults=(
         "--base-model",
         "flux2-klein-base-4b",
@@ -86,7 +86,7 @@ IMAGE = ModelSpec(
     default_ext=".png",
     timeout=3600,
     lock_timeout=900,
-    title="FLUX.2 klein 4B, comic-illustration LoRA fused at 2x",
+    title="FLUX.2 klein 4B, comic-illustration LoRA fused at 1x",
     license="Apache-2.0",
     trigger=None,
     sample_prompt=(

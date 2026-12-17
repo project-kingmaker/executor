@@ -6,7 +6,7 @@ generative models with one command surface:
 | Kind | Model |
 |---|---|
 | audio | `itslenoid/stable-audio-3-small-music-lofi-jazz-fused` |
-| image | `itslenoid/flux2-klein-4b-comic-fused-2x` |
+| image | `itslenoid/flux2-klein-4b-comic-fused-1x` |
 | video | `itslenoid/ltx-2.3-mlx-q4-comic-lora-fused-1.5x` |
 
 Everything lives under `.executor/` inside this repo. There is no global
@@ -116,7 +116,7 @@ If `--out` is omitted, the executor chooses
 | Canonical id | Kind | Runtime | Defaults |
 |---|---|---|---|
 | `stable-audio-3-small-music-lofi-jazz-fused` | audio | vendored `stable-audio-3` + `sa3_fused.py` wrapper | `--seconds 45 --steps 16 --cfg 3.0 --dit fused --decoder same-s` |
-| `flux2-klein-4b-comic-fused-2x` | image | repo-local `mflux 0.24.0` venv | `--steps 30 --guidance 1.0 --width 1024 --height 1024 --low-ram` |
+| `flux2-klein-4b-comic-fused-1x` | image | repo-local `mflux 0.24.0` venv | `--steps 30 --guidance 1.0 --width 1024 --height 1024 --low-ram` |
 | `ltx-2.3-mlx-q4-comic-lora-fused-1.5x` | video | vendored `ltx-2-mlx` venv | `--distilled -H 480 -W 704 -f 25 --frame-rate 25 --low-ram` |
 
 Aliases:
@@ -124,13 +124,13 @@ Aliases:
 | Canonical id | Aliases |
 |---|---|
 | `stable-audio-3-small-music-lofi-jazz-fused` | `lofi-jazz-fused`, `audio` |
-| `flux2-klein-4b-comic-fused-2x` | `comic-fused-2x`, `image` |
+| `flux2-klein-4b-comic-fused-1x` | `comic-fused-1x`, `image` |
 | `ltx-2.3-mlx-q4-comic-lora-fused-1.5x` | `ltx-2.3-comic-fused-1.5x`, `comic-fused-1.5x`, `video` |
 
 Canonical ids are the Hugging Face repo basenames. Resolution tries an exact
 id, then an alias, then a kind shortcut; if the name still has an `owner/`
 prefix, the prefix is stripped and the basename is retried. So
-`itslenoid/flux2-klein-4b-comic-fused-2x` resolves without per-owner aliases,
+`itslenoid/flux2-klein-4b-comic-fused-1x` resolves without per-owner aliases,
 and because the canonical id is the basename, `--model <id>` and the model's
 repo name are interchangeable for the canonical form. Kind shortcuts resolve
 only when exactly one model of that kind exists.
@@ -142,7 +142,7 @@ only when exactly one model of that kind exists.
 | `Stability-AI/stable-audio-3` (code) | `4007b6f2987bcb760626c2b4ae3e3541753984e9` |
 | `stabilityai/stable-audio-3-optimized` (weights) | `30cb2644da54bfa63275d1bc7f1fa67fc718680f` |
 | audio fused checkpoint | `db869de484ee82d5c6c7269c01bd1c0af4450c80` |
-| image fused checkpoint | `892d937e67118659e32e4b861a21047ebf4334eb` |
+| image fused checkpoint | `5ecb171e1ce1aade6ae4c5fa4cf47ee2297e9b5d` |
 | `dgrauet/ltx-2-mlx` (code) | `fb838fbdde30b8f93b6bdf27099528946181c524` |
 | `dgrauet/ltx-2.3-mlx-q4` (base pack/configs) | `f306259444116d71927188af2fbbf7fdc1a8089a` |
 | video fused checkpoint | `ce936755d565a65df7dd33b7ddadf9fabee0a11a` |
@@ -225,7 +225,7 @@ Runtime data:
     ltx/
   models/
     stable-audio-3-small-music-lofi-jazz-fused/
-    flux2-klein-4b-comic-fused-2x/
+    flux2-klein-4b-comic-fused-1x/
     ltx-2.3-mlx-q4-comic-lora-fused-1.5x/
     gemma-3-12b-it-4bit/
 ```
@@ -280,7 +280,7 @@ is not patched.
 
 1. Create `.executor/venvs/mflux` with Python 3.12 and install
    `mflux==0.24.0` (matches the checkpoint's `mflux_model.json`).
-2. Download `itslenoid/flux2-klein-4b-comic-fused-2x` at the pinned revision
+2. Download `itslenoid/flux2-klein-4b-comic-fused-1x` at the pinned revision
    (~8.57 GB).
 3. Expose the snapshot at a stable path under `.executor/models/`.
 4. Verify required files and sizes:
@@ -374,7 +374,7 @@ Output: `.wav`, validated with the standard `wave` module.
 
 ```
 .executor/venvs/mflux/bin/mflux-generate-flux2 \
-  --model .executor/models/flux2-klein-4b-comic-fused-2x \
+  --model .executor/models/flux2-klein-4b-comic-fused-1x \
   --steps 30 --guidance 1.0 --width 1024 --height 1024 --low-ram \
   --prompt "…" --seed 42 \
   <forwarded args> \

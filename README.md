@@ -116,7 +116,7 @@ Everything after `--` is forwarded verbatim. Reserved-flag checks still apply:
 | Kind | Canonical id | Aliases | Runtime | Defaults |
 |---|---|---|---|---|
 | audio | `stable-audio-3-small-music-lofi-jazz-fused` | `lofi-jazz-fused`, `audio` | Stable Audio 3 fused-minimal | `--seconds 45 --steps 16 --cfg 3.0 --dit fused --decoder same-s` |
-| image | `flux2-klein-4b-comic-fused-2x` | `comic-fused-2x`, `image` | mflux 0.24.0 | `--steps 30 --guidance 1.0 --width 1024 --height 1024 --low-ram` |
+| image | `flux2-klein-4b-comic-fused-1x` | `comic-fused-1x`, `image` | mflux 0.24.0 | `--steps 30 --guidance 1.0 --width 1024 --height 1024 --low-ram` |
 | video | `ltx-2.3-mlx-q4-comic-lora-fused-1.5x` | `ltx-2.3-comic-fused-1.5x`, `comic-fused-1.5x`, `video` | LTX-2.3 MLX distilled | `--distilled -H 480 -W 704 -f 25 --frame-rate 25 --low-ram` |
 
 Kind shortcuts (`audio`, `image`, `video`) resolve when exactly one model of that kind is registered. Hugging Face repo names with the owner prefix stripped also work (e.g. `itslenoid/ltx-2.3-mlx-q4-comic-lora-fused-1.5x` resolves by basename).
