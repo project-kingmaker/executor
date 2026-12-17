@@ -41,7 +41,7 @@ usage:
 
 models:
   audio   stable-audio-3-small-music-lofi-jazz-fused
-  image   flux2-klein-4b-comic-fused-2x
+  image   flux2-klein-4b-comic-fused-1x
   video   ltx-2.3-mlx-q4-comic-lora-fused-1.5x
 
 kind shortcuts (audio, image, video) and aliases are accepted anywhere a

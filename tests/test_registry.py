@@ -17,21 +17,21 @@ class TestResolve:
     def test_alias(self) -> None:
         assert registry.resolve("lofi-jazz-fused").id == "stable-audio-3-small-music-lofi-jazz-fused"
         assert registry.resolve("audio").id == "stable-audio-3-small-music-lofi-jazz-fused"
-        assert registry.resolve("comic-fused-2x").id == "flux2-klein-4b-comic-fused-2x"
-        assert registry.resolve("image").id == "flux2-klein-4b-comic-fused-2x"
+        assert registry.resolve("comic-fused-1x").id == "flux2-klein-4b-comic-fused-1x"
+        assert registry.resolve("image").id == "flux2-klein-4b-comic-fused-1x"
         assert registry.resolve("video").id == "ltx-2.3-mlx-q4-comic-lora-fused-1.5x"
         assert registry.resolve("ltx-2.3-comic-fused-1.5x").id == "ltx-2.3-mlx-q4-comic-lora-fused-1.5x"
         assert registry.resolve("comic-fused-1.5x").id == "ltx-2.3-mlx-q4-comic-lora-fused-1.5x"
 
     def test_basename_strips_owner_prefix(self) -> None:
         """Resolving `itslenoid/<basename>` falls back to basename."""
-        assert registry.resolve("itslenoid/flux2-klein-4b-comic-fused-2x").id == "flux2-klein-4b-comic-fused-2x"
+        assert registry.resolve("itslenoid/flux2-klein-4b-comic-fused-1x").id == "flux2-klein-4b-comic-fused-1x"
         assert registry.resolve("itslenoid/stable-audio-3-small-music-lofi-jazz-fused").id == "stable-audio-3-small-music-lofi-jazz-fused"
         assert registry.resolve("itslenoid/ltx-2.3-mlx-q4-comic-lora-fused-1.5x").id == "ltx-2.3-mlx-q4-comic-lora-fused-1.5x"
 
     def test_case_insensitive(self) -> None:
         assert registry.resolve("AUDIO").id == "stable-audio-3-small-music-lofi-jazz-fused"
-        assert registry.resolve("Image").id == "flux2-klein-4b-comic-fused-2x"
+        assert registry.resolve("Image").id == "flux2-klein-4b-comic-fused-1x"
         assert registry.resolve("Video").id == "ltx-2.3-mlx-q4-comic-lora-fused-1.5x"
 
     def test_whitespace_stripped(self) -> None:
@@ -84,7 +84,7 @@ class TestAllSpecs:
 class TestSpecForKind:
     def test_valid(self) -> None:
         assert registry.spec_for_kind("audio").id == "stable-audio-3-small-music-lofi-jazz-fused"
-        assert registry.spec_for_kind("image").id == "flux2-klein-4b-comic-fused-2x"
+        assert registry.spec_for_kind("image").id == "flux2-klein-4b-comic-fused-1x"
         assert registry.spec_for_kind("video").id == "ltx-2.3-mlx-q4-comic-lora-fused-1.5x"
 
     def test_invalid(self) -> None:

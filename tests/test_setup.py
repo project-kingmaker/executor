@@ -54,8 +54,9 @@ class TestReplaceWithLink:
 
 
 class TestPreflight:
-    def test_no_models_needed(self, tmp_path: Path) -> None:
+    def test_no_models_needed(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         """When all models are installed, preflight passes."""
+        monkeypatch.setenv("EXECUTOR_HOME", str(tmp_path / "home"))
         for spec in registry.all_specs():
             model_dir = tmp_path / "models" / spec.model_dir_name
             model_dir.mkdir(parents=True)
